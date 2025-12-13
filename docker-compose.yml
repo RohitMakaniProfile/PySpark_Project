@@ -1,0 +1,26 @@
+services:
+  retail-etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: retail-etl-pipeline
+    volumes:
+      # Mount data directory for input/output
+      - ./data:/app/data
+      # Mount configs if needed
+      - ./configs:/app/configs:ro
+    environment:
+      - SPARK_DRIVER_MEMORY=2g
+      - SPARK_EXECUTOR_MEMORY=2g
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '2'
+        reservations:
+          memory: 2G
+          cpus: '1'
+    restart: "no"
+    # For development: override to keep container running
+    # command: ["tail", "-f", "/dev/null"]
