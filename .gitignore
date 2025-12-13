@@ -1,0 +1,26 @@
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE / editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
+
+
+
+# Checkpoint / temp dirs (if you add them later)
+.spark_staging/
+checkpoint/
+tmp/
